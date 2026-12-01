@@ -1,0 +1,26 @@
+[
+    {
+        "nome": "uno",
+        "jogadores_max": 10
+    },
+    {
+        "nome": "detetive",
+        "jogadores_max": 6
+    },
+    {
+        "nome": "banco imobiliario",
+        "jogadores_max": 6
+    },
+    {
+        "nome": "catan",
+        "jogadores_max": 4
+    },
+    {
+        "nome": "histórias sinistras",
+        "jogadores_max": 8
+    },
+    {
+        "nome": "hisstórias sinistras - true crime",
+        "jogadores_max": 8
+    }
+]

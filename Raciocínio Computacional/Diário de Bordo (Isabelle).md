@@ -1,0 +1,23 @@
+# Diário de Bordo - Desenvolvimento do Projeto
+
+## 1. Tema Escolhido
+Para esse trabalho, decidi mudar o tema de gestão de projetos para um **Controle de Coleção de Jogos de Tabuleiro**. A ideia é simples: sempre que eu comprar um jogo novo, digito o nome dele no programa para colocar na minha coleção e conseguir listar tudo o que já tenho na prateleira.
+
+## 2. O que eu fiz no código esta semana
+* **Criação da lista (Memória):** Criei uma lista vazia chamada `lista_jogos`. Coloquei essa linha **antes** do `while True`. Se eu colocasse dentro do loop, toda vez que eu digitasse um comando novo o Python ia ler a linha de novo e zerar a minha coleção. Deixando lá em cima, ele cria a lista uma vez só e vai apenas adicionando os itens.
+* **Ajuste no comando ADD:** Mexi no comando ADD. Agora, em vez de só mostrar uma mensagem genérica, ele pega o texto que o usuário digitou e joga para dentro da lista usando o `.append()`.
+* **Criação do comando LIST:** Criei mais um `elif` para o comando LIST. Usei um `if` com `len() == 0` para ver se a lista está vazia. Se estiver, ele avisa que não tem nenhum jogo cadastrado. Se já tiver jogos lá dentro, fiz um loop `for` para passar por cada item e usei uma variável `contador` (que começa em 1 e vai somando +1) para printar os jogos numerados na tela (1. War, 2. Catan...).
+
+## 3. Dificuldades e Próximos Passos
+Minha única dúvida no começo foi exatamente onde criar a lista, mas depois que fiz o teste e vi a lista zerando sozinha, entendi que o lugar certo era fora do loop. O programa agora está funcionando e guardando os nomes de boa. O único problema é que quando fecho o terminal, a memória apaga. O próximo passo lógico vai ser aprender a salvar essa lista em um arquivo de texto no computador para a coleção não sumir.
+
+## 4. Atualização: Segunda Etapa e Finalização do Projeto (Trabalho 2)
+Voltei aqui no diário para atualizar o progresso agora que finalizei a entrega final do sistema de tabuleiros. O foco dessa semana foi dar um jeito no problema de apagar a memória que comentei nos próximos passos anteriores, além de deixar o código mais organizado e seguro.
+
+* **Reestruturação para Funções:** A primeira coisa que fiz foi mudar a cara do código. Tirei aquele monte de linhas que ficavam soltas direto dentro do `while` e dividi o programa em caixas separadas, que são as funções (`carregar_dados`, `salvar_dados`, `adicionar_jogo` e `listar_jogos`). Com isso, o loop principal dentro do `while True` ficou muito mais limpo e fácil de ler.
+* **Salvando em arquivo de verdade (JSON):** Para resolver o problema da "amnésia" do programa quando ele fecha, passei a usar arquivos JSON. Criei uma função que, assim que o programa abre, tenta ler o arquivo `colecao_tabuleiros.json`. Usei o `try...except FileNotFoundError` e `JSONDecodeError` para que, se o arquivo ainda não existir (como na primeira vez rodando) ou se estiver corrompido, o programa não quebre e apenas comece com a lista vazia. Na hora de fechar (mudei o comando para `QUIT`), ele roda a função que salva tudo de volta no arquivo usando `json.dump()`.
+* **Tratamento de Erros (Robustez):** Aproveitei para deixar o cadastro de jogos mais completo e seguro. Agora, além do nome do jogo, o programa também pede para digitar a quantidade máxima de jogadores. Como essa entrada precisa ser um número inteiro, usei um bloco `try...except ValueError`. Se eu digitar alguma letra por engano nesse campo, o sistema não crasha mais com aquele erro vermelho na tela do terminal; ele só mostra um aviso dizendo que o formato é inválido e volta para o menu. Também coloquei uma trava para não aceitar números negativos ou zerados.
+* **Toque Pessoal:** Como o professor pediu para colocar nossa personalidade e referências no diário de bordo, aproveito para registrar que, além de jogos de tabuleiro, sou um grande fã de universos detalhados e imersivos da ficção científica nos videogames, especialmente a clássica franquia *Half-Life*. Trazer essa paixão por jogos para o tema do trabalho ajudou bastante a deixar o desenvolvimento mais divertido.
+
+## 5. Reflexão Final sobre o Aprendizado
+Ver o código evoluindo por etapas foi muito legal. O que começou como um loop simples que só respondia comandos agora virou um sistema estruturado de verdade, que salva os dados em um arquivo real no computador e está protegido contra erros de digitação do usuário. O projeto terminou 100% pronto e funcional.
